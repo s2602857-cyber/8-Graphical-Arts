@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learning Task 7.1 - Canvas Art</title>
+
+    <style>
+        body {
+            background: #eeeeee;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: #008f83;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        canvas {
+            background: white;
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My 8 Canvas Graphical Arts</h1>
+
+<div class="container">
+    <canvas id="art1" width="200" height="200"></canvas>
+    <canvas id="art2" width="200" height="200"></canvas>
+    <canvas id="art3" width="200" height="200"></canvas>
+    <canvas id="art4" width="200" height="200"></canvas>
+    <canvas id="art5" width="200" height="200"></canvas>
+    <canvas id="art6" width="200" height="200"></canvas>
+    <canvas id="art7" width="200" height="200"></canvas>
+    <canvas id="art8" width="200" height="200"></canvas>
+</div>
+
+<script>
+
+// 1. Cake
+let c1 = document.getElementById("art1").getContext("2d");
+
+c1.fillStyle = "#8B4513";
+c1.fillRect(30, 80, 140, 80);
+
+c1.fillStyle = "#FFD966";
+c1.fillRect(30, 105, 140, 25);
+
+c1.fillStyle = "#FF8FA3";
+c1.fillRect(30, 65, 140, 30);
+
+c1.beginPath();
+c1.arc(100, 60, 20, 0, Math.PI * 2);
+c1.fillStyle = "red";
+c1.fill();
+
+// 2. French Fries
+let c2 = document.getElementById("art2").getContext("2d");
+
+c2.fillStyle = "#FFC928";
+c2.fillRect(55, 30, 20, 90);
+c2.fillRect(85, 20, 20, 100);
+c2.fillRect(115, 30, 20, 90);
+
+c2.fillStyle = "#E63946";
+c2.beginPath();
+c2.moveTo(40, 90);
+c2.lineTo(160, 90);
+c2.lineTo(145, 170);
+c2.lineTo(55, 170);
+c2.closePath();
+c2.fill();
+
+// 3. Cup
+let c3 = document.getElementById("art3").getContext("2d");
+
+c3.fillStyle = "#FFB52E";
+c3.fillRect(45, 65, 110, 110);
+
+c3.fillStyle = "#FF8FA3";
+c3.fillRect(40, 45, 120, 35);
+
+c3.fillStyle = "#FFE066";
+
+for(let x = 70; x <= 130; x += 30) {
+    for(let y = 100; y <= 150; y += 35) {
+        c3.beginPath();
+        c3.arc(x, y, 9, 0, Math.PI * 2);
+        c3.fill();
+    }
+}
+
+// 4. Pizza
+let c4 = document.getElementById("art4").getContext("2d");
+
+c4.beginPath();
+c4.moveTo(100, 25);
+c4.lineTo(25, 160);
+c4.lineTo(175, 160);
+c4.closePath();
+c4.fillStyle = "#FFD966";
+c4.fill();
+
+c4.beginPath();
+c4.moveTo(25, 160);
+c4.lineTo(175, 160);
+c4.lineTo(165, 175);
+c4.lineTo(35, 175);
+c4.closePath();
+c4.fillStyle = "#FF9F1C";
+c4.fill();
+
+c4.fillStyle = "#E63946";
+
+[[100,75],[75,120],[125,120]].forEach(p => {
+    c4.beginPath();
+    c4.arc(p[0], p[1], 10, 0, Math.PI * 2);
+    c4.fill();
+});
+
+// 5. Donut
+let c5 = document.getElementById("art5").getContext("2d");
+
+c5.beginPath();
+c5.arc(100, 100, 70, 0, Math.PI * 2);
+c5.fillStyle = "#8B4513";
+c5.fill();
+
+c5.beginPath();
+c5.arc(100, 100, 25, 0, Math.PI * 2);
+c5.fillStyle = "white";
+c5.fill();
+
+c5.fillStyle = "pink";
+
+for(let i = 0; i < 8; i++) {
+    c5.fillRect(85 + i * 8, 45 + (i % 2) * 12, 5, 12);
+}
+
+// 6. Burger
+let c6 = document.getElementById("art6").getContext("2d");
+
+c6.fillStyle = "#F4A261";
+c6.fillRect(30, 65, 140, 35);
+
+c6.beginPath();
+c6.arc(100, 65, 70, Math.PI, 0);
+c6.fillStyle = "#F4A261";
+c6.fill();
+
+c6.fillStyle = "#3A9D23";
+c6.fillRect(30, 100, 140, 15);
+
+c6.fillStyle = "#E63946";
+c6.fillRect(30, 115, 140, 15);
+
+c6.fillStyle = "#8B4513";
+c6.fillRect(30, 130, 140, 25);
+
+c6.fillStyle = "#FFD166";
+c6.fillRect(30, 155, 140, 20);
+
+// 7. Carrot
+let c7 = document.getElementById("art7").getContext("2d");
+
+c7.fillStyle = "#32A852";
+
+c7.beginPath();
+c7.moveTo(100, 65);
+c7.lineTo(65, 15);
+c7.lineTo(90, 50);
+c7.lineTo(100, 10);
+c7.lineTo(115, 50);
+c7.lineTo(140, 15);
+c7.lineTo(120, 70);
+c7.fill();
+
+c7.beginPath();
+c7.moveTo(55, 65);
+c7.lineTo(145, 65);
+c7.lineTo(100, 180);
+c7.closePath();
+c7.fillStyle = "#FF9F1C";
+c7.fill();
+
+c7.strokeStyle = "#D97706";
+c7.lineWidth = 4;
+
+for(let y = 90; y < 145; y += 25) {
+    c7.beginPath();
+    c7.moveTo(80, y);
+    c7.lineTo(95, y + 5);
+    c7.stroke();
+}
+
+// 8. Coffee
+let c8 = document.getElementById("art8").getContext("2d");
+
+c8.fillStyle = "#263B63";
+c8.fillRect(35, 65, 130, 15);
+
+c8.fillStyle = "#A7D8F0";
+c8.fillRect(45, 80, 110, 95);
+
+c8.fillStyle = "#8B5E3C";
+c8.fillRect(45, 120, 110, 40);
+
+c8.fillStyle = "white";
+c8.beginPath();
+c8.arc(100, 140, 17, 0, Math.PI * 2);
+c8.fill();
+
+c8.strokeStyle = "#32A852";
+c8.lineWidth = 8;
+c8.beginPath();
+c8.moveTo(110, 65);
+c8.lineTo(120, 20);
+c8.stroke();
+
+</script>
+
+</body>
+</html>
